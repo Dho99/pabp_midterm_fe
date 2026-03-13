@@ -14,7 +14,10 @@ export const fakultasService = {
         return response.data;
     },
 
-    update: async (payload: { id: string; namaFakultas: string }): Promise<Fakultas> => {
+    update: async (payload: {
+        fakultasId: string;
+        namaFakultas: string;
+    }): Promise<Fakultas> => {
         const response = await api.put(`${ENDPOINT}/`, { data: payload });
         return response.data;
     },

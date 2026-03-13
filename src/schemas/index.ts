@@ -11,12 +11,11 @@ export const loginSchema = z.object({
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
 
-
 export const userSchema = z.object({
-    email: z.email(),
-    name: z.string().min(1, "Name is required"),
-    username: z.string().min(1, "Username is required"),
-    password: z.string().min(6, "Password must be at least 6 characters"),
+    email: z.string().email("Email tidak valid"),
+    name: z.string().min(1, "Nama wajib diisi"),
+    username: z.string().min(1, "Username wajib diisi"),
+    password: z.string().min(6, "Password minimal 6 karakter"),
 });
 
 export type RegisterFormValues = z.infer<typeof userSchema>;
